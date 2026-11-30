@@ -23,6 +23,10 @@ inputs:
     description: "Output path for SARIF 2.1.0 report"
     required: false
     default: "cbom-guard.sarif"
+  html-output:
+    description: "Output path for offline HTML PQC readiness dashboard"
+    required: false
+    default: "pqc-report.html"
   comment-pr:
     description: "Post inline hybrid-PQC remediation comments on Pull Requests"
     required: false
@@ -43,6 +47,9 @@ outputs:
   sarif-path:
     description: "Path to generated SARIF 2.1.0 report"
     value: ${{ inputs.sarif-output }}
+  html-path:
+    description: "Path to generated HTML PQC readiness dashboard"
+    value: ${{ inputs.html-output }}
   critical-count:
     description: "Number of Critical (Shor-vulnerable) findings"
     value: ${{ steps.run-scan.outputs.critical-count }}
@@ -72,6 +79,7 @@ runs:
         cbom-guard scan "${{ inputs.path }}" \
           --cbom-out "${{ inputs.cbom-output }}" \
           --sarif-out "${{ inputs.sarif-output }}" \
+          --html-out "${{ inputs.html-output }}" \
           --github-output "$GITHUB_OUTPUT" \
           --fail-on "${{ inputs.fail-on }}"
         SCAN_EXIT=$?
@@ -88,12 +96,14 @@ runs:
           --repo "${{ github.repository }}" \
           --pr "${{ github.event.pull_request.number }}"
 
-    - name: Upload CycloneDX 1.6 CBOM Artifact
+    - name: Upload CycloneDX 1.6 CBOM & HTML Artifacts
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: cbom-guard-bom
-        path: ${{ inputs.cbom-output }}
+        name: cbom-guard-reports
+        path: |
+          ${{ inputs.cbom-output }}
+          ${{ inputs.html-output }}
 
     - name: Upload SARIF to GitHub Security
       if: ${{ always() && inputs.upload-sarif == 'true' }}

@@ -31,6 +31,7 @@ jobs:
 | `fail-on` | `critical` | Exit non-zero threshold (`critical`, `warning`, `none`) |
 | `cbom-output` | `cbom.json` | Output path for CycloneDX 1.6 CBOM JSON |
 | `sarif-output` | `cbom-guard.sarif` | Output path for SARIF 2.1.0 JSON |
+| `html-output` | `pqc-report.html` | Output path for offline HTML PQC readiness dashboard |
 | `comment-pr` | `true` | Post deduplicated inline review comments on PRs |
 | `upload-sarif` | `true` | Upload SARIF to GitHub Code Scanning |
 | `github-token` | `${{ github.token }}` | Token used for PR review comments |
@@ -39,5 +40,6 @@ jobs:
 
 - `cbom-path`: Path to the generated `cbom.json`.
 - `sarif-path`: Path to the generated `cbom-guard.sarif`.
+- `html-path`: Path to the generated `pqc-report.html`.
 - `critical-count`: Count of Shor-vulnerable (`critical`) findings.
 - `warning-count`: Count of Grover/legacy (`warning`) findings.
