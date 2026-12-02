@@ -53,7 +53,7 @@ def _build_rule_entry(finding: Finding) -> dict[str, Any]:
         "name": finding.rule_name,
         "shortDescription": {"text": finding.rule_name},
         "fullDescription": {"text": finding.description},
-        "helpUri": "https://github.com/CoraxCoLAB/cbom-guard",
+        "helpUri": "https://github.com/PelleNybe/cbom-guard",
         "help": {
             "text": f"{finding.remediation.summary} (Target: {finding.remediation.hybrid_pqc_target})",
             "markdown": markdown_help,
@@ -131,7 +131,7 @@ def generate_sarif(scan_result: ScanResult, base_path: str | None = None) -> str
                         "name": "cbom-guard",
                         "organization": "Corax CoLAB",
                         "semanticVersion": __version__,
-                        "informationUri": "https://github.com/CoraxCoLAB/cbom-guard",
+                        "informationUri": "https://github.com/PelleNybe/cbom-guard",
                         "rules": list(rules_by_id.values()),
                     }
                 },

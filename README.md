@@ -111,8 +111,8 @@ jobs:
   cbom-guard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: CoraxCoLAB/cbom-guard@v0.1.0
+      - uses: actions/checkout@v7
+      - uses: PelleNybe/cbom-guard@v0.1.0
         with:
           fail-on: critical
 ```
